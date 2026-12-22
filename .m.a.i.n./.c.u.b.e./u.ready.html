@@ -1,1 +1,119 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>729°k · x y z q d f a · GPU · CTRL · CTRL.LER</title>
+<style>
+:root{--bg:#04060a;--s:#0b1018;--line:#1f2a38;--t:#e6efe8;--m:#8696a6;--y:#ffd11a;--g:#54e28a;--r:#ff5470;--c:#35e6ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font-family:ui-monospace,Consolas,monospace}
+.w{max-width:1100px;margin:0 auto;padding:14px}h1{font-size:19px;margin:2px 0}h2{font-size:11px;letter-spacing:.12em;color:var(--y);margin:0 0 8px}
+.p{background:var(--s);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:860px){.g{grid-template-columns:1fr}}.g .p{margin-top:0}
+.r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.m{color:var(--m)}.s{font-size:11px}.ok{color:var(--g)}.bad{color:var(--r)}.y{color:var(--y)}
+.ch{border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px}
+.b{border:1px solid var(--line);background:#121a26;color:var(--t);padding:6px 9px;border-radius:4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.b:hover{border-color:var(--y)}.b.on{background:var(--y);color:#111;border-color:var(--y)}
+pre{margin:6px 0 0;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.cw{position:relative}canvas{width:100%;display:block;background:#000;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated;cursor:crosshair}
+#mk{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 8px #fff}
+input[type=range]{width:100%;accent-color:var(--y)}input[type=text]{width:100%;background:#050a12;color:var(--t);border:1px solid var(--line);border-radius:4px;padding:7px;font:inherit}
+#out{height:110px;overflow:auto}details{margin-top:6px}summary{cursor:pointer;color:var(--y);font-size:12px}
+</style></head><body><div class="w">
+<div class="r" style="justify-content:space-between"><div><h1>729°k · <span class="y">x y z q d f a</span> · GPU CTRL</h1><div class="m s">1 Zelle = 1 nanoWÜRFEL (1 · X · X² · X³) · 7 Achsen × 729 Positionen = 5103 Zellen · GPU prüft alle, CTRL.LER führt</div></div>
+ <div class="r"><span class="ch" id="cQ">QC …</span><span class="ch" id="cS">SC …</span><span class="ch" id="cG">GPU …</span></div></div>
 
+<div class="p"><h2>GPU · ALLE ZELLEN AUF EINMAL · Zeile = Achse · Spalte = Position 0…728 · Klick wählt die Zelle</h2>
+ <div class="cw" id="cw"><canvas id="gv" width="729" height="112"></canvas><div id="mk"></div></div>
+ <div class="m s" style="margin-top:6px">Violett-Ton = Rundungsabweichung der Reihenfolge (float32) · Grün = Fixpunkt des Mittels (√2−1 ≈ Spalte 301/302) · Gelb = 0.777 (Spalte 566) · Rot = Abweichung über Toleranz</div><pre id="p3"></pre></div>
+
+<div class="g" style="margin-top:12px">
+ <div class="p"><h2>ZELLE · <span id="lab" class="y"></span></h2><div class="r" id="ax"></div><div style="margin-top:8px" class="s">Position p = <b id="pv" class="y">0</b> · X = (p+½)/729 = <b id="xv" class="y"></b></div><input type="range" id="sp" min="0" max="728" value="566"><pre id="p1"></pre></div>
+ <div class="p"><h2>CTRL · CTRL.LER</h2><pre id="out"></pre><input type="text" id="cmd" placeholder="help · go q 300 · x 0.777 · perm q 1 0 2 3 · reps 64 · home · fix · eich" autocomplete="off"><div class="m s" style="margin-top:6px">Tasten: ←/→ p±1 (Shift ±9, Strg ±81) · ↑/↓ Achse · H Home (min(p,40))</div></div>
+</div>
+<div class="p"><h2>QC · URTEIL</h2><pre id="qc"></pre></div>
+<div class="p"><h2>SCHEMA · Q1–Q4 · NC · AH HA ÄH HÄ · 4D</h2><details><summary>anzeigen</summary><pre>        ▲ ctrl / ctrl.ler
+        │
+        ●───────► X (HYPE)
+       ╱
+      ▼ Y (CALC)
+
+                HÄ
+                ↑
+        Q1      |      Q2
+        AH ← NC ● → HA
+        Q4      |      Q3
+                ↓
+                ÄH
+
+        Zustand
+           ▲
+Winkel ◀── ● ──▶ Raum
+           ▼
+          Zeit
+
+1D = Linie (iki – ÄH)
+2D = Fläche (AH – HA – ÄH – HÄ – NC – Q1–Q4)
+3D = Raum (iki – 1 – uc – 2/4/6 Stationen)
+4D = Zustand + Zeit + Winkel + Umstand (MAXI)</pre></details></div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), SOLL=144*1727, FP=Math.SQRT2-1, f6=x=>x.toFixed(6), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const AX=[["x",[3,2,1,0]],["y",[0,1,2,3]],["z",[2,0,3,1]],["q",[1,0,2,3]],["d",[0,2,1,3]],["f",[2,3,0,1]],["a",[3,0,1,2]]].map(([n,o])=>({n,o}));   // Reihenfolge = Permutation von [1,X,X²,X³]
+const NM=["1","X","X²","X³"], LV=[256,128,64,32];
+let ax=0,p=566,lvl=1,auto=true,hist=[],frame=0,since=0,last=0,stat=null,uP=[],uReps,uTol,uTF,gl,hp=false,gpu="kein WebGL",tol=1e-6;
+const cv=$("gv"), vals=x=>[1,x,x*x,x*x*x], X=()=>(p+.5)/729, mean=x=>(1+x+x*x+x*x*x)/4;
+const say=m=>{ const o=$("out"); o.textContent+=(o.textContent?"\n":"")+m; o.scrollTop=o.scrollHeight; };
+/* GPU: pro Pixel eine Zelle, reps Prüfungen mit feinen X-Verschiebungen */
+gl=cv.getContext("webgl",{preserveDrawingBuffer:true});
+if(gl){ const d=gl.getExtension("WEBGL_debug_renderer_info"); gpu=d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):"GPU"; const pf=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT); hp=!!(pf&&pf.precision>0); tol=hp?1e-6:2e-3;
+  const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); return o; }, pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision "+(hp?"highp":"mediump")+" float;uniform vec4 P0,P1,P2,P3,P4,P5,P6;uniform float reps,tol,tf;"
+   +"float pk(float i,float a,float b,float c,float d){return i<.5?a:i<1.5?b:i<2.5?c:d;}"
+   +"vec4 pm(float r){return r<.5?P0:r<1.5?P1:r<2.5?P2:r<3.5?P3:r<4.5?P4:r<5.5?P5:P6;}"
+   +"void main(){float col=floor(gl_FragCoord.x),row=floor(gl_FragCoord.y/16.);vec4 q=pm(row);float res=0.;"
+   +"for(int k=0;k<256;k++){if(float(k)>=reps)break;float x=(col+.5+float(k)*.001)/729.,x2=x*x,x3=x2*x;"
+   +"float s=((pk(q.x,1.,x,x2,x3)+pk(q.y,1.,x,x2,x3))+pk(q.z,1.,x,x2,x3))+pk(q.w,1.,x,x2,x3);float ref=((x3+x2)+x)+1.;res=max(res,abs(s-ref));}"
+   +"float x0=(col+.5)/729.,m=(1.+x0+x0*x0+x0*x0*x0)*.25,f=abs(m-x0);vec3 c=vec3(.05+min(res*3e6,1.)*.6,.1,.25+.4*x0);"
+   +"if(abs(x0-.777)<.5/729.)c=vec3(1.,.82,.1);if(f<tf)c=vec3(0.,1.,0.);if(res>tol)c=vec3(1.,0.,0.);gl_FragColor=vec4(c,1.);}"));
+  gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  for(let i=0;i<7;i++) uP.push(gl.getUniformLocation(pr,"P"+i)); uReps=gl.getUniformLocation(pr,"reps"); uTol=gl.getUniformLocation(pr,"tol"); uTF=gl.getUniformLocation(pr,"tf"); }
+$("cG").textContent=gl?"GPU: "+gpu.slice(0,28)+(hp?"":" (mediump)"):"kein WebGL";
+function loop(now){ const dt=last?now-last:16.7; last=now; frame++; since++; hist.push(dt); if(hist.length>120) hist.shift();
+  if(gl){ gl.viewport(0,0,729,112); AX.forEach((a,i)=>gl.uniform4f(uP[i],a.o[0],a.o[1],a.o[2],a.o[3])); gl.uniform1f(uReps,LV[lvl]); gl.uniform1f(uTol,tol); gl.uniform1f(uTF,3e-4); gl.drawArrays(gl.TRIANGLES,0,3);
+    if(frame%30===0){ const b=new Uint8Array(729*112*4); gl.readPixels(0,0,729,112,gl.RGBA,gl.UNSIGNED_BYTE,b); stat=AX.map((_,a)=>{ let red=0,gr=0,ye=0,mx=0,fc=-1; const y=a*16+8; for(let c=0;c<729;c++){ const i=(y*729+c)*4, R=b[i],G=b[i+1],B=b[i+2];
+        if(R>200&&G<60&&B<60) red++; else if(G>200&&R<60&&B<60){ gr++; if(fc<0) fc=c; } else if(R>200&&G>150&&B<80) ye++; else mx=Math.max(mx,((R/255-.05)/.6)/3e6); } return {red,gr,ye,mx,fc}; }); }
+    if(frame%60===0&&auto){ const av=hist.slice(-60).reduce((s,x)=>s+x,0)/Math.min(60,hist.length); if(av>20&&lvl<3){ lvl++; since=0; say("NC führt: reps "+LV[lvl]+" (Ø "+av.toFixed(1)+" ms)"); } else if(av<17.6&&lvl>0&&since>300){ lvl--; since=0; say("NC führt: reps "+LV[lvl]+" (Ø "+av.toFixed(1)+" ms)"); } } }
+  requestAnimationFrame(loop); }
+/* Zelle & QC */
+function cell(){ const a=AX[ax], x=X(), v=vals(x), s=a.o.reduce((t,i)=>t+v[i],0); $("lab").textContent="729°k."+a.n+"."+p; $("pv").textContent=p; $("xv").textContent=f6(x); $("sp").value=p;
+  $("ax").innerHTML=AX.map((q,i)=>"<button class='b"+(i===ax?" on":"")+"' data-i="+i+">"+q.n+"</button>").join("");
+  const m=mean(x); $("p1").textContent="1 = 1 · X = "+f6(v[1])+" · X² = "+f6(v[2])+" · X³ = "+f6(v[3])+"\nAchse "+a.n+": "+a.o.map(i=>NM[i]).join(" → ")+"\nSumme (double) = "+f6(s)+" · Mittel = "+f6(m)+"\nMittel − X = "+f6(m-x)+(Math.abs(m-x)<5e-4?"  ← Fixpunkt-Nähe ✓":"")+"\nEICH 0.777: "+(x>=.777?"X ≥ 0.777 ✓ stabil":"X < 0.777")
+   +"\nHOME min(p,40) = "+Math.min(p,40);
+  const mk=$("mk"); mk.style.left=((p+.5)/729*100)+"%"; mk.style.top=((ax+.5)/7*100)+"%"; }
+function qcOut(){ const av=hist.length?hist.slice(-60).reduce((s,x)=>s+x,0)/Math.min(60,hist.length):0, fps=av?1000/av:0, thr=gl?7*729*LV[lvl]*fps:0, sc=Math.min(100,Math.round(100*thr/SOLL));
+  $("cS").textContent="SC "+sc; $("cS").className="ch "+(sc>=70?"ok":sc>=30?"y":"bad");
+  const v=vals(.777), s0=AX[ax].o.reduce((t,i)=>t+v[i],0), qc1=AX.every(a=>Math.abs(a.o.reduce((t,i)=>t+v[i],0)-(1+.777+.777**2+.777**3))<1e-12&&[...a.o].sort().join()==="0,1,2,3");
+  const red=stat?stat.reduce((t,r)=>t+r.red,0):null;
+  $("p3").textContent=gl?"NC führt: "+LV[lvl]+" Prüfungen je Zelle × 5.103 Zellen = "+(5103*LV[lvl]).toLocaleString("de")+" pro Bild · "+fps.toFixed(0)+" fps → "+Math.round(thr).toLocaleString("de")+" / s · Soll NoN144 = 144 × 1727 = "+SOLL.toLocaleString("de")+" / s (×"+(thr/SOLL).toFixed(1)+")"
+    +(stat?"\nRundungsabweichung je Achse (≈, float32): "+AX.map((a,i)=>a.n+" "+(stat[i].mx>0?stat[i].mx.toExponential(1):"0")).join("  "):""):"WebGL fehlt: kein GPU-Lauf.";
+  $("qc").textContent="QC1 jede Achse ist eine Permutation von [1,X,X²,X³], Summe gleich (double): "+(qc1?"✓":"✗")+"\nQC2 GPU, alle 5.103 Zellen in float32: "+(red===null?"läuft …":red===0?"✓ keine Abweichung über "+tol:"✗ "+red+" Achsen-Zellen über "+tol)
+   +"\nQC3 „0.777 ist Fixpunkt des Mittels“: ✗ — Mittel(0.777) = "+f6(mean(.777))+"\nQC4 echter Fixpunkt √2−1 = "+f6(FP)+" → Spalte "+(Math.floor(FP*729))+"/"+(Math.floor(FP*729)+1)+(stat&&stat[0].fc>=0?" · GPU findet ihn bei Spalte "+stat[0].fc:"")
+   +"\nQC5 Eichschwelle 0.777 ab Spalte 566: gewählte Zelle "+(X()>=.777?"✓ drüber":"drunter")+"\n\nUrteil: Reihenfolge-Unabhängigkeit gilt (Mathe exakt, float32 mit Rundung). 0.777 ist Eichschwelle, nicht Fixpunkt."; $("cQ").textContent=(qc1&&red!==null&&red===0)?"QC ✓ · 0.777 = Eichung":"QC offen"; $("cQ").className="ch "+((qc1&&red===0)?"ok":"bad"); }
+/* CTRL.LER */
+const idx=n=>AX.findIndex(a=>a.n===n);
+function run(line){ const a=line.trim().split(/\s+/), c=(a[0]||"").toLowerCase(); if(!c) return; say("> "+line);
+  if(c==="help") return say("go <achse> <p> · p <n> · axis <x|y|z|q|d|f|a> · x <0..1> · perm <achse> a b c d (Werte 0=1 1=X 2=X² 3=X³) · reps auto|n · home · fix · eich");
+  if(c==="go"){ const i=idx(a[1]); if(i<0||isNaN(+a[2])) return say("? go q 300"); ax=i; p=cl(Math.round(+a[2]),0,728); }
+  else if(c==="p"){ if(isNaN(+a[1])) return say("? p 300"); p=cl(Math.round(+a[1]),0,728); } else if(c==="axis"){ const i=idx(a[1]); if(i<0) return say("? axis q"); ax=i; }
+  else if(c==="x"){ if(isNaN(+a[1])) return say("? x 0.777"); p=cl(Math.round(+a[1]*729-.5),0,728); } else if(c==="home"){ p=Math.min(p,40); say("HOME min(p,40) = "+p); }
+  else if(c==="fix"){ p=Math.floor(FP*729); say("Fixpunkt √2−1 → Spalte "+p); } else if(c==="eich"){ p=566; say("Eichschwelle 0.777 → Spalte 566"); }
+  else if(c==="perm"){ const i=idx(a[1]), o=a.slice(2,6).map(Number); if(i<0||o.length<4||[...o].sort().join()!=="0,1,2,3") return say("? perm q 1 0 2 3  (jede Zahl 0–3 genau einmal)"); AX[i].o=o; say("Achse "+a[1]+" = "+o.map(k=>NM[k]).join(" → ")); }
+  else if(c==="reps"){ if(a[1]==="auto"){ auto=true; return say("reps AUTO · NC führt"); } const k=LV.indexOf(+a[1]); if(k<0) return say("? reps 256|128|64|32|auto"); auto=false; lvl=k; say("reps "+LV[k]+" fest"); }
+  else return say("? help"); cell(); }
+$("cmd").addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Enter"){ run(e.target.value); e.target.value=""; } });
+$("ax").onclick=e=>{ const b=e.target.closest("button"); if(b){ ax=+b.dataset.i; cell(); } };
+$("sp").oninput=e=>{ p=+e.target.value; cell(); };
+cv.onclick=e=>{ const r=cv.getBoundingClientRect(); p=cl(Math.floor((e.clientX-r.left)/r.width*729),0,728); ax=cl(Math.floor((e.clientY-r.top)/r.height*7),0,6); cell(); };
+addEventListener("keydown",e=>{ if(/INPUT|TEXTAREA/.test(e.target.tagName)) return; const st=e.ctrlKey?81:e.shiftKey?9:1;
+  if(e.key==="ArrowRight") p=cl(p+st,0,728); else if(e.key==="ArrowLeft") p=cl(p-st,0,728); else if(e.key==="ArrowDown") ax=Math.min(6,ax+1); else if(e.key==="ArrowUp") ax=Math.max(0,ax-1); else if(e.key.toLowerCase()==="h") p=Math.min(p,40); else return; e.preventDefault(); cell(); });
+setInterval(qcOut,300); cell(); say("CTRL.LER bereit · 7 Achsen × 729 Positionen · help"); requestAnimationFrame(loop);
+</script></body></html>
